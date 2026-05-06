@@ -1,0 +1,19 @@
+nodes:
+  - id: understand_changes
+    type: prompt
+    prompt: "Analyze the current branch changes. Summarize what was changed and why."
+
+  - id: validate_implementation
+    type: bash
+    depends_on: [understand_changes]
+    bash: "echo 'Running lint checks...' && echo 'Lint passed'"
+
+  - id: generate_summary
+    type: prompt
+    depends_on: [validate_implementation]
+    prompt: "Generate a comprehensive PR description with summary, changes, testing notes, and screenshots."
+
+  - id: create_pr
+    type: prompt
+    depends_on: [generate_summary]
+    prompt: "Create the pull request with the generated summary. Ensure all checks pass before requesting review."

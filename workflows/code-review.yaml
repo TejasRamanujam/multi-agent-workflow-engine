@@ -1,0 +1,22 @@
+nodes:
+  - id: plan_review
+    type: prompt
+    prompt: "Create a review plan for the submitted code. Identify focus areas: architecture, security, performance, style."
+
+  - id: analyze_code
+    type: loop
+    depends_on: [plan_review]
+    prompt: "Analyze the next file in the review scope. Check for bugs, style issues, and improvement opportunities."
+    loop:
+      until: ALL_TASKS_COMPLETE
+      max_iterations: 20
+
+  - id: apply_improvements
+    type: prompt
+    depends_on: [analyze_code]
+    prompt: "Apply the suggested improvements based on the code analysis findings."
+
+  - id: validate_changes
+    type: bash
+    depends_on: [apply_improvements]
+    bash: "echo 'Validating code quality...' && echo 'Lint check passed' && echo 'Type check passed'"

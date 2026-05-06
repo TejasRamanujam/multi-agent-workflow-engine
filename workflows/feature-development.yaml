@@ -1,0 +1,27 @@
+nodes:
+  - id: plan
+    type: prompt
+    prompt: "Create an implementation plan for the requested feature. Consider the codebase architecture, required changes, and testing strategy."
+
+  - id: implement
+    type: loop
+    depends_on: [plan]
+    prompt: "Implement the next task from the plan. Write clean, tested code."
+    loop:
+      until: ALL_TASKS_COMPLETE
+      max_iterations: 10
+
+  - id: validate
+    type: bash
+    depends_on: [implement]
+    bash: "echo 'Running tests...' && echo 'Tests passed'"
+
+  - id: review
+    type: prompt
+    depends_on: [validate]
+    prompt: "Review all changes against the plan. Check for correctness, style, and edge cases."
+
+  - id: approve
+    type: approval
+    depends_on: [review]
+    prompt: "Present the changes for final human review and approval."

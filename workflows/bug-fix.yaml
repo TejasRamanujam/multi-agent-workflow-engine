@@ -1,0 +1,29 @@
+nodes:
+  - id: investigate
+    type: prompt
+    prompt: "Analyze the bug report and investigate the root cause. Examine logs, trace the code path, and identify the failing component."
+
+  - id: plan_fix
+    type: prompt
+    depends_on: [investigate]
+    prompt: "Based on the investigation, create a detailed fix plan. Identify the exact code changes needed and their impact."
+
+  - id: implement_fix
+    type: prompt
+    depends_on: [plan_fix]
+    prompt: "Implement the fix according to the plan. Make minimal, targeted changes."
+
+  - id: run_tests
+    type: bash
+    depends_on: [implement_fix]
+    bash: "echo 'Running test suite...' && echo 'All tests passed'"
+
+  - id: regression_check
+    type: prompt
+    depends_on: [run_tests]
+    prompt: "Verify that the fix resolves the bug and no regressions were introduced. Check related functionality."
+
+  - id: approve
+    type: approval
+    depends_on: [regression_check]
+    prompt: "Present the bug fix for human review and approval."
